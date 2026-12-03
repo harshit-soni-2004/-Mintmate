@@ -23,9 +23,10 @@ import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.util.EnumMap;
 import java.util.List;
@@ -84,11 +85,8 @@ class CategorizationEvaluationBenchmarkTest {
     @Test
     @DisplayName("Evaluate pipeline against deepam_indian_test.csv")
     void evaluateDeepamDataset() throws Exception {
-        File file = new File("../ml/data/raw/deepam_indian_test.csv");
-        if (!file.exists()) {
-            file = new File("ml/data/raw/deepam_indian_test.csv");
-        }
-        assertThat(file).exists();
+        ClassPathResource resource = new ClassPathResource("datasets/deepam_indian_test.csv");
+        assertThat(resource.exists()).isTrue();
 
         Map<TransactionCategory, Long> truePositives = new EnumMap<>(TransactionCategory.class);
         Map<TransactionCategory, Long> falsePositives = new EnumMap<>(TransactionCategory.class);
@@ -100,7 +98,8 @@ class CategorizationEvaluationBenchmarkTest {
         int totalAutoAssigned = 0;
         int autoAssignedCorrect = 0;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try (InputStream is = resource.getInputStream();
+             BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
             String header = reader.readLine(); // transaction_narration,label
             String line;
 
@@ -181,18 +180,16 @@ class CategorizationEvaluationBenchmarkTest {
     @Test
     @DisplayName("Evaluate pipeline against indian_transactions_sumeet.csv")
     void evaluateSumeetDataset() throws Exception {
-        File file = new File("../ml/data/raw/indian_transactions_sumeet.csv");
-        if (!file.exists()) {
-            file = new File("ml/data/raw/indian_transactions_sumeet.csv");
-        }
-        assertThat(file).exists();
+        ClassPathResource resource = new ClassPathResource("datasets/indian_transactions_sumeet.csv");
+        assertThat(resource.exists()).isTrue();
 
         int totalEvaluated = 0;
         int autoAssigned = 0;
         int autoAssignedCorrect = 0;
         int requiresReviewCount = 0;
 
-        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+        try (InputStream is = resource.getInputStream();
+             BufferedReader reader = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8))) {
             String header = reader.readLine(); // text,category
             String line;
 

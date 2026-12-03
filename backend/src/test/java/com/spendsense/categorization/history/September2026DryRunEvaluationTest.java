@@ -4,9 +4,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.spendsense.categorization.CategorizationService;
 import com.spendsense.categorization.TransactionNormalizer;
+import com.spendsense.testsupport.September2026TestSeedHelper;
 import com.spendsense.transaction.Transaction;
 import com.spendsense.transaction.TransactionCategory;
 import com.spendsense.transaction.TransactionRepository;
+import com.spendsense.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,6 +32,9 @@ class September2026DryRunEvaluationTest {
     private TransactionRepository transactionRepository;
 
     @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
     private TransactionNormalizer normalizer;
 
     @Autowired
@@ -35,6 +42,18 @@ class September2026DryRunEvaluationTest {
 
     @Autowired
     private HistoricalReclassificationService reclassificationService;
+
+    private final September2026TestSeedHelper seedHelper = new September2026TestSeedHelper();
+
+    @BeforeEach
+    void setUp() {
+        seedHelper.ensureSeptember2026Dataset(userRepository, transactionRepository);
+    }
+
+    @AfterEach
+    void tearDown() {
+        seedHelper.cleanup(transactionRepository, null, userRepository);
+    }
 
     @Test
     @DisplayName("Execute safe dry-run reclassification on September 2026 dataset")
