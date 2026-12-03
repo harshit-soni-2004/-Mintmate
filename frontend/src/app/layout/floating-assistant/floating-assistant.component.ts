@@ -14,8 +14,8 @@ import { Router } from '@angular/router';
 import { AiMascotComponent, MascotState } from '../../shared/components/ai-mascot/ai-mascot.component';
 import { AssistantService } from '../../features/assistant/assistant.service';
 
-const ONBOARDING_DISMISSED_KEY = 'mintmate_bot_bubble_dismissed';
-const LEGACY_DISMISSED_KEY = 'spendsense_bot_bubble_dismissed';
+const ONBOARDING_DISMISSED_KEY = 'spendsense_bot_bubble_dismissed';
+const LEGACY_DISMISSED_KEY = 'mintmate_bot_bubble_dismissed';
 
 export interface FlyoutMessage {
   id: string;
@@ -135,7 +135,7 @@ export class FloatingAssistantComponent implements OnInit, OnDestroy {
         {
           id: 'welcome',
           role: 'assistant',
-          content: 'Hello! I am your Mintmate Financial Assistant. Ask me anything about your spending, trends, or budgets.',
+          content: 'Hello! I am your SpendSense Financial Assistant. Ask me anything about your spending, trends, or budgets.',
           timestamp: new Date(),
         },
       ]);

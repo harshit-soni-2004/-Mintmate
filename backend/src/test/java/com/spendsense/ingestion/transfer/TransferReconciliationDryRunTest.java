@@ -2,10 +2,14 @@ package com.spendsense.ingestion.transfer;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.spendsense.account.FinancialAccountRepository;
+import com.spendsense.testsupport.September2026TestSeedHelper;
 import com.spendsense.transaction.Transaction;
 import com.spendsense.transaction.TransactionRepository;
 import com.spendsense.transaction.TransactionType;
 import com.spendsense.transaction.TransferMatchStatus;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,6 +33,21 @@ class TransferReconciliationDryRunTest {
 
     @Autowired
     private com.spendsense.user.UserRepository userRepository;
+
+    @Autowired
+    private FinancialAccountRepository accountRepository;
+
+    private final September2026TestSeedHelper seedHelper = new September2026TestSeedHelper();
+
+    @BeforeEach
+    void setUp() {
+        seedHelper.ensureXyzTransferDataset(userRepository, accountRepository, transactionRepository);
+    }
+
+    @AfterEach
+    void tearDown() {
+        seedHelper.cleanup(transactionRepository, accountRepository, userRepository);
+    }
 
     @Test
     @DisplayName("Verify reconciled transfer pairs and idempotent dry-run for xyz@gmail.com")
@@ -66,7 +85,7 @@ class TransferReconciliationDryRunTest {
                 reconciliationService.runDryRunForUserEmail(email);
 
         System.out.println("================================================================================");
-        System.out.println("         MINTMATE TRANSFER RECONCILIATION DRY-RUN REPORT                        ");
+        System.out.println("         SPENDSENSE TRANSFER RECONCILIATION DRY-RUN REPORT                        ");
         System.out.println("                 User: " + report.userEmail() + "                               ");
         System.out.println("================================================================================");
         System.out.printf("Total transactions inspected: %d%n", report.totalInspected());

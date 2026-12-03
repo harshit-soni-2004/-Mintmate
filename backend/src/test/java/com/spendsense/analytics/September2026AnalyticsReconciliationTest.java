@@ -4,13 +4,15 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.spendsense.analytics.dto.CategoryAnalysis;
 import com.spendsense.analytics.dto.CategoryBreakdownResponse;
-import com.spendsense.security.CurrentUser;
 import com.spendsense.security.SpendSenseUserPrincipal;
+import com.spendsense.testsupport.September2026TestSeedHelper;
 import com.spendsense.transaction.Transaction;
 import com.spendsense.transaction.TransactionCategory;
 import com.spendsense.transaction.TransactionRepository;
 import com.spendsense.user.User;
 import com.spendsense.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +38,19 @@ class September2026AnalyticsReconciliationTest {
 
     @Autowired
     private AnalyticsService analyticsService;
+
+    private final September2026TestSeedHelper seedHelper = new September2026TestSeedHelper();
+
+    @BeforeEach
+    void setUp() {
+        seedHelper.ensureSeptember2026Dataset(userRepository, transactionRepository);
+    }
+
+    @AfterEach
+    void tearDown() {
+        org.springframework.security.core.context.SecurityContextHolder.clearContext();
+        seedHelper.cleanup(transactionRepository, null, userRepository);
+    }
 
     @Test
     @DisplayName("Reconcile user-scoped analytics (88 expenses) against table-wide dataset (310 transactions)")

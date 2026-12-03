@@ -1,5 +1,6 @@
 package com.spendsense.assistant.tool.date;
 
+import java.time.Clock;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.Month;
@@ -27,11 +28,19 @@ public final class NaturalLanguageDateResolver {
     private NaturalLanguageDateResolver() {}
 
     public static LocalDate today() {
-        return LocalDate.now(IST_ZONE);
+        return today(Clock.system(IST_ZONE));
+    }
+
+    public static LocalDate today(Clock clock) {
+        return LocalDate.now(clock != null ? clock : Clock.system(IST_ZONE));
     }
 
     public static DateRange resolveRange(String expression) {
         return resolveRange(expression, today());
+    }
+
+    public static DateRange resolveRange(String expression, Clock clock) {
+        return resolveRange(expression, today(clock));
     }
 
     public static DateRange resolveRange(String expression, LocalDate referenceDate) {

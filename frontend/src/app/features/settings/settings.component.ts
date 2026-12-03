@@ -13,14 +13,14 @@ import { AuthService } from '../../core/auth/auth.service';
       <header class="settings-header">
         <p class="eyebrow">Preferences</p>
         <h1>Settings</h1>
-        <p class="subtitle">Customize your Mintmate experience and display preferences.</p>
+        <p class="subtitle">Customize your SpendSense experience and display preferences.</p>
       </header>
 
       <!-- Appearance Card -->
       <div class="settings-section">
         <div class="section-title">
           <h2>Appearance</h2>
-          <p>Choose how Mintmate looks to you. Select a specific theme or sync with your system.</p>
+          <p>Choose how SpendSense looks to you. Select a specific theme or sync with your system.</p>
         </div>
 
         <div class="theme-options">
@@ -102,12 +102,12 @@ import { AuthService } from '../../core/auth/auth.service';
       <div class="settings-section">
         <div class="section-title">
           <h2>Account Profile</h2>
-          <p>Your authenticated Mintmate credentials.</p>
+          <p>Your authenticated SpendSense credentials.</p>
         </div>
         <div class="profile-card">
           <div class="profile-row">
             <span class="label">Display Name</span>
-            <span class="value">{{ auth.currentUser()?.displayName || 'Mintmate User' }}</span>
+            <span class="value">{{ auth.currentUser()?.displayName || 'SpendSense User' }}</span>
           </div>
           <div class="profile-row">
             <span class="label">Email Address</span>

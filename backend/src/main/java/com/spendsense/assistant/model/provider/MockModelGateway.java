@@ -10,6 +10,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Clock;
 import java.time.YearMonth;
 import java.util.*;
 
@@ -23,14 +24,20 @@ public class MockModelGateway implements ModelGateway {
 
     private static final Logger log = LoggerFactory.getLogger(MockModelGateway.class);
     private final ObjectMapper objectMapper;
+    private final Clock clock;
 
     @Autowired
-    public MockModelGateway(ObjectMapper objectMapper) {
+    public MockModelGateway(ObjectMapper objectMapper, @Autowired(required = false) Clock clock) {
         this.objectMapper = objectMapper != null ? objectMapper : createDefaultObjectMapper();
+        this.clock = clock != null ? clock : Clock.system(NaturalLanguageDateResolver.IST_ZONE);
+    }
+
+    public MockModelGateway(ObjectMapper objectMapper) {
+        this(objectMapper, null);
     }
 
     public MockModelGateway() {
-        this(createDefaultObjectMapper());
+        this(createDefaultObjectMapper(), null);
     }
 
     private static ObjectMapper createDefaultObjectMapper() {
@@ -64,7 +71,7 @@ public class MockModelGateway implements ModelGateway {
         // Check for conversational follow-ups ("what about last month?", "is that high?", "what should I spend instead?")
         String previousCategory = extractPreviousCategory(messages);
         if (!userPrompt.contains("compare") && (userPrompt.contains("what about last month") || userPrompt.contains("how about last month") || userPrompt.startsWith("and last month"))) {
-            NaturalLanguageDateResolver.DateRange lastMonthRange = NaturalLanguageDateResolver.resolveRange("last month");
+            NaturalLanguageDateResolver.DateRange lastMonthRange = NaturalLanguageDateResolver.resolveRange("last month", clock);
             if (previousCategory != null) {
                 return AssistantResponse.ofToolCalls(List.of(
                         new ToolCallRequest(UUID.randomUUID().toString(), "get_spending_by_category", Map.of(
@@ -85,7 +92,7 @@ public class MockModelGateway implements ModelGateway {
 
         if (userPrompt.contains("is that high") || userPrompt.contains("is that normal") || userPrompt.contains("is that a lot")) {
             if (previousCategory != null) {
-                String ym = YearMonth.from(NaturalLanguageDateResolver.today()).toString();
+                String ym = YearMonth.from(NaturalLanguageDateResolver.today(clock)).toString();
                 return AssistantResponse.ofToolCalls(List.of(
                         new ToolCallRequest(UUID.randomUUID().toString(), "get_budget_status", Map.of(
                                 "yearMonth", ym,
@@ -93,7 +100,7 @@ public class MockModelGateway implements ModelGateway {
                         ))
                 ));
             } else {
-                NaturalLanguageDateResolver.DateRange range = NaturalLanguageDateResolver.resolveRange("this month");
+                NaturalLanguageDateResolver.DateRange range = NaturalLanguageDateResolver.resolveRange("this month", clock);
                 return AssistantResponse.ofToolCalls(List.of(
                         new ToolCallRequest(UUID.randomUUID().toString(), "compare_spending_periods", Map.of(
                                 "startDate", range.startDate().toString(),
@@ -104,7 +111,7 @@ public class MockModelGateway implements ModelGateway {
         }
 
         if (userPrompt.contains("what should i spend instead") || userPrompt.contains("how much should i spend")) {
-            String ym = YearMonth.from(NaturalLanguageDateResolver.today()).toString();
+            String ym = YearMonth.from(NaturalLanguageDateResolver.today(clock)).toString();
             Map<String, Object> args = new HashMap<>();
             args.put("yearMonth", ym);
             if (previousCategory != null) {
@@ -120,7 +127,7 @@ public class MockModelGateway implements ModelGateway {
                 "set my travel budget", "set travel budget", "set shopping budget", "create a new budget for food")) {
             String cat = extractCategory(userPrompt, "FOOD");
             java.math.BigDecimal amount = extractAmount(userPrompt, new java.math.BigDecimal("8500.00"));
-            String ym = YearMonth.from(NaturalLanguageDateResolver.today()).toString();
+            String ym = YearMonth.from(NaturalLanguageDateResolver.today(clock)).toString();
             return AssistantResponse.ofToolCalls(List.of(
                     new ToolCallRequest(UUID.randomUUID().toString(), "create_or_update_budget", Map.of(
                             "category", cat,
@@ -132,7 +139,7 @@ public class MockModelGateway implements ModelGateway {
 
         if (containsAny(userPrompt, "create a savings goal", "create a goal", "set a goal")) {
             java.math.BigDecimal amount = extractAmount(userPrompt, new java.math.BigDecimal("50000.00"));
-            java.time.LocalDate targetDate = NaturalLanguageDateResolver.today().plusMonths(6);
+            java.time.LocalDate targetDate = NaturalLanguageDateResolver.today(clock).plusMonths(6);
             return AssistantResponse.ofToolCalls(List.of(
                     new ToolCallRequest(UUID.randomUUID().toString(), "create_or_update_goal", Map.of(
                             "name", userPrompt.contains("vacation") ? "Vacation" : "Emergency Fund",
@@ -310,7 +317,7 @@ public class MockModelGateway implements ModelGateway {
 
         // Check for budget status
         if (containsAny(userPrompt, "budget", "spending limit")) {
-            String ym = YearMonth.from(NaturalLanguageDateResolver.today()).toString();
+            String ym = YearMonth.from(NaturalLanguageDateResolver.today(clock)).toString();
             Map<String, Object> args = new HashMap<>();
             args.put("yearMonth", ym);
             if (containsAny(userPrompt, "food")) args.put("category", "FOOD");
@@ -492,7 +499,7 @@ public class MockModelGateway implements ModelGateway {
         if (rawContent != null) {
             rawContent = rawContent.replaceAll("(?i)</?untrusted_merchant_text>", "").trim();
         }
-        return AssistantResponse.text("Here is the verified data from your Mintmate records: " + rawContent);
+        return AssistantResponse.text("Here is the verified data from your SpendSense records: " + rawContent);
     }
 
     private java.math.BigDecimal extractAmount(String text, java.math.BigDecimal defaultAmount) {
@@ -542,25 +549,25 @@ public class MockModelGateway implements ModelGateway {
 
     private NaturalLanguageDateResolver.DateRange extractDateRange(String userPrompt, List<AssistantMessage> messages) {
         if (userPrompt.contains("last month") || userPrompt.contains("previous month")) {
-            return NaturalLanguageDateResolver.resolveRange("last month");
+            return NaturalLanguageDateResolver.resolveRange("last month", clock);
         }
         if (userPrompt.contains("this month") || userPrompt.contains("current month")) {
-            return NaturalLanguageDateResolver.resolveRange("this month");
+            return NaturalLanguageDateResolver.resolveRange("this month", clock);
         }
         if (userPrompt.contains("last 30 days")) {
-            return NaturalLanguageDateResolver.resolveRange("last 30 days");
+            return NaturalLanguageDateResolver.resolveRange("last 30 days", clock);
         }
         if (userPrompt.contains("this week")) {
-            return NaturalLanguageDateResolver.resolveRange("this week");
+            return NaturalLanguageDateResolver.resolveRange("this week", clock);
         }
         if (userPrompt.contains("last week")) {
-            return NaturalLanguageDateResolver.resolveRange("last week");
+            return NaturalLanguageDateResolver.resolveRange("last week", clock);
         }
         if (userPrompt.contains("this year")) {
-            return NaturalLanguageDateResolver.resolveRange("this year");
+            return NaturalLanguageDateResolver.resolveRange("this year", clock);
         }
         if (userPrompt.contains("last year")) {
-            return NaturalLanguageDateResolver.resolveRange("last year");
+            return NaturalLanguageDateResolver.resolveRange("last year", clock);
         }
 
         // Check for standalone natural language months (e.g. "in August", "for September")
@@ -568,7 +575,7 @@ public class MockModelGateway implements ModelGateway {
                 "june", "jun", "july", "jul", "august", "aug", "september", "sep", "sept",
                 "october", "oct", "november", "nov", "december", "dec")) {
             if (java.util.regex.Pattern.compile("\\b" + m + "\\b", java.util.regex.Pattern.CASE_INSENSITIVE).matcher(userPrompt).find()) {
-                return NaturalLanguageDateResolver.resolveRange(m);
+                return NaturalLanguageDateResolver.resolveRange(m, clock);
             }
         }
 
@@ -577,13 +584,13 @@ public class MockModelGateway implements ModelGateway {
             for (int i = messages.size() - 2; i >= 0; i--) {
                 String prev = messages.get(i).content();
                 if (prev != null && prev.toLowerCase(Locale.ROOT).contains("last month")) {
-                    return NaturalLanguageDateResolver.resolveRange("last month");
+                    return NaturalLanguageDateResolver.resolveRange("last month", clock);
                 }
             }
         }
 
         // Default to current month
-        return NaturalLanguageDateResolver.resolveRange("this month");
+        return NaturalLanguageDateResolver.resolveRange("this month", clock);
     }
 
     private boolean containsAny(String text, String... keywords) {

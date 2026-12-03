@@ -39,7 +39,7 @@ public class RestEmailService implements EmailService {
     public RestEmailService(
             @Value("${spendsense.mail.api-key:${RESEND_API_KEY:${BREVO_API_KEY:}}}") String apiKey,
             @Value("${spendsense.mail.from:${SPRING_MAIL_USERNAME:iharshsoni@gmail.com}}") String fromEmail,
-            @Value("${spendsense.mail.from-name:Mintmate}") String fromName,
+            @Value("${spendsense.mail.from-name:SpendSense}") String fromName,
             @Value("${spendsense.mail.provider:auto}") String provider,
             ObjectMapper objectMapper,
             ObjectProvider<SmtpEmailService> smtpFallback,
@@ -47,7 +47,7 @@ public class RestEmailService implements EmailService {
     ) {
         this.apiKey = apiKey != null ? apiKey.trim() : "";
         this.fromEmail = fromEmail != null ? fromEmail.trim() : "iharshsoni@gmail.com";
-        this.fromName = fromName != null ? fromName.trim() : "Mintmate";
+        this.fromName = fromName != null ? fromName.trim() : "SpendSense";
         this.provider = resolveProvider(this.apiKey, provider);
         this.objectMapper = objectMapper;
         this.smtpFallback = smtpFallback;
@@ -104,7 +104,7 @@ public class RestEmailService implements EmailService {
         Map<String, Object> payload = Map.of(
                 "sender", Map.of("name", fromName, "email", fromEmail),
                 "to", List.of(Map.of("email", toEmail)),
-                "subject", "Mintmate Verification Code: " + otpCode,
+                "subject", "SpendSense Verification Code: " + otpCode,
                 "htmlContent", buildHtmlBody(otpCode)
         );
 
@@ -131,7 +131,7 @@ public class RestEmailService implements EmailService {
         Map<String, Object> payload = Map.of(
                 "from", fromName + " <" + sender + ">",
                 "to", List.of(toEmail),
-                "subject", "Mintmate Verification Code: " + otpCode,
+                "subject", "SpendSense Verification Code: " + otpCode,
                 "html", buildHtmlBody(otpCode)
         );
 
@@ -151,7 +151,7 @@ public class RestEmailService implements EmailService {
 
     private String buildHtmlBody(String otpCode) {
         return "<div style=\"font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 32px 24px; background: #0a1914; color: #ecfdf5; border-radius: 16px;\">" +
-                "<div style=\"margin-bottom: 24px;\"><span style=\"font-size: 20px; font-weight: 700; color: #34d399;\">✦ Mintmate</span></div>" +
+                "<div style=\"margin-bottom: 24px;\"><span style=\"font-size: 20px; font-weight: 700; color: #34d399;\">✦ SpendSense</span></div>" +
                 "<h1 style=\"font-size: 22px; margin-bottom: 12px; color: #ffffff;\">Verify Your Email</h1>" +
                 "<p style=\"color: #a7f3d0; line-height: 1.5; font-size: 15px;\">Please enter the 6-digit verification code below to activate your account:</p>" +
                 "<div style=\"background: #064e3b; padding: 16px 24px; border-radius: 12px; text-align: center; margin: 28px 0; letter-spacing: 8px; font-size: 32px; font-weight: 800; color: #a7f3d0;\">" +

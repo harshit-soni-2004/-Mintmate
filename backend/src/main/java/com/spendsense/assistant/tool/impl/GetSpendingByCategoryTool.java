@@ -86,7 +86,7 @@ public class GetSpendingByCategoryTool implements FinancialTool<GetSpendingByCat
             if (matched.isPresent()) {
                 CategoryAnalysis c = matched.get();
                 if (input.category() == TransactionCategory.TRAVEL) {
-                    summaryText = String.format("From %s to %s, spending on %s (which includes flights, transit, cabs, and fuel/petrol) was ₹%.2f across %d transactions (%.1f%% of total expenses). Note: In Mintmate's taxonomy, petrol and fuel are tracked under Travel & Commute rather than as a separate top-level category.",
+                    summaryText = String.format("From %s to %s, spending on %s (which includes flights, transit, cabs, and fuel/petrol) was ₹%.2f across %d transactions (%.1f%% of total expenses). Note: In SpendSense's taxonomy, petrol and fuel are tracked under Travel & Commute rather than as a separate top-level category.",
                             start, end, c.category().getDisplayName(), c.amount(), c.transactionCount(), c.percentage());
                 } else {
                     summaryText = String.format("From %s to %s, spending on %s was ₹%.2f across %d transactions (%.1f%% of total expenses).",

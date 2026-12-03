@@ -1,6 +1,7 @@
 {
-  "name": "mintmate-frontend",
+  "name": "spendsense-frontend",
   "version": "0.0.0",
+  "description": "SpendSense personal finance web application",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

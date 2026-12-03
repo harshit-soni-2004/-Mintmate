@@ -2,9 +2,13 @@ package com.spendsense.categorization.history;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.spendsense.testsupport.September2026TestSeedHelper;
 import com.spendsense.transaction.Transaction;
 import com.spendsense.transaction.TransactionCategory;
 import com.spendsense.transaction.TransactionRepository;
+import com.spendsense.user.UserRepository;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +33,22 @@ class HistoricalReclassificationApplyAndRollbackTest {
     private TransactionRepository transactionRepository;
 
     @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
     private HistoricalReclassificationService reclassificationService;
+
+    private final September2026TestSeedHelper seedHelper = new September2026TestSeedHelper();
+
+    @BeforeEach
+    void setUp() {
+        seedHelper.ensureSeptember2026Dataset(userRepository, transactionRepository);
+    }
+
+    @AfterEach
+    void tearDown() {
+        seedHelper.cleanup(transactionRepository, null, userRepository);
+    }
 
     @Test
     @DisplayName("Verify rollback mechanism first, then apply reclassification for September 2026")

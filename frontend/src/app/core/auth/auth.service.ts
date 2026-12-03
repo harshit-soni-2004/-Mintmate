@@ -5,10 +5,10 @@ import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { ApiResponse, AuthResponse, OtpResponse, User } from '../api/api.types';
 
-const TOKEN_KEY = 'mintmate.token';
-const USER_KEY = 'mintmate.user';
-const LEGACY_TOKEN_KEY = 'spendsense.token';
-const LEGACY_USER_KEY = 'spendsense.user';
+const TOKEN_KEY = 'spendsense.token';
+const USER_KEY = 'spendsense.user';
+const LEGACY_TOKEN_KEY = 'mintmate.token';
+const LEGACY_USER_KEY = 'mintmate.user';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

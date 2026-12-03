@@ -1,4 +1,4 @@
-# Mintmate
+# SpendSense
 
 > 🚀 **Live Demo:** [https://mintmate-lyart.vercel.app/](https://mintmate-lyart.vercel.app/)
 

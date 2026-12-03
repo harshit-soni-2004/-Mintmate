@@ -18,7 +18,7 @@ public class SmtpEmailService implements EmailService {
     @Autowired(required = false)
     private JavaMailSender mailSender;
 
-    @Value("${spendsense.mail.from:${spring.mail.username:no-reply@mintmate.app}}")
+    @Value("${spendsense.mail.from:${spring.mail.username:no-reply@spendsense.app}}")
     private String fromAddress;
 
     @Override
@@ -33,9 +33,9 @@ public class SmtpEmailService implements EmailService {
                 message.setFrom(fromAddress);
             }
             message.setTo(toEmail);
-            message.setSubject("Mintmate Verification Code: " + otpCode);
-            message.setText("Hello,\n\nYour Mintmate verification code is:\n\n    " + otpCode +
-                    "\n\nThis code will expire in 10 minutes.\nIf you did not request this code, you can safely ignore this email.\n\nBest regards,\nThe Mintmate Team");
+            message.setSubject("SpendSense Verification Code: " + otpCode);
+            message.setText("Hello,\n\nYour SpendSense verification code is:\n\n    " + otpCode +
+                    "\n\nThis code will expire in 10 minutes.\nIf you did not request this code, you can safely ignore this email.\n\nBest regards,\nThe SpendSense Team");
             mailSender.send(message);
             log.info("Successfully dispatched verification email to {}", toEmail);
         } catch (Exception e) {

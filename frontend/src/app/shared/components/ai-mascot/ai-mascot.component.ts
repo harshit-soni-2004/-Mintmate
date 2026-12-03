@@ -29,9 +29,9 @@ export class AiMascotComponent implements OnInit, OnChanges, OnDestroy {
   @Input() disabled: boolean = false;
   @Input() showCoin: boolean = true;
   @Input() interactive: boolean = true;
-  @Input() tooltipText: string = 'Ask Mintmate AI';
+  @Input() tooltipText: string = 'Ask SpendSense AI';
   @Input() showTooltipOnHover: boolean = true;
-  @Input() ariaLabel: string = 'Open Mintmate AI assistant';
+  @Input() ariaLabel: string = 'Open SpendSense AI assistant';
 
   @Output() clicked = new EventEmitter<Event>();
   @Output() stateChange = new EventEmitter<MascotState>();
