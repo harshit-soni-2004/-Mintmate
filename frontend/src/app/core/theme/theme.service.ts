@@ -4,7 +4,7 @@ export type ThemePreference = 'system' | 'light' | 'dark';
 export type ActiveTheme = 'light' | 'dark';
 
 const THEME_STORAGE_KEY = 'spendsense_theme';
-const LEGACY_THEME_STORAGE_KEY = 'spendsense_theme';
+const LEGACY_THEME_STORAGE_KEY = 'mintmate_theme';
 
 @Injectable({
   providedIn: 'root'

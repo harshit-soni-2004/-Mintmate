@@ -15,7 +15,7 @@ import { AiMascotComponent, MascotState } from '../../shared/components/ai-masco
 import { AssistantService } from '../../features/assistant/assistant.service';
 
 const ONBOARDING_DISMISSED_KEY = 'spendsense_bot_bubble_dismissed';
-const LEGACY_DISMISSED_KEY = 'spendsense_bot_bubble_dismissed';
+const LEGACY_DISMISSED_KEY = 'mintmate_bot_bubble_dismissed';
 
 export interface FlyoutMessage {
   id: string;
