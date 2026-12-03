@@ -45,6 +45,7 @@ import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.*;
@@ -69,6 +70,11 @@ public class FinancialAiAccuracyAndReliabilityRegressionTest {
     @Mock private BudgetRepository budgetRepository;
     @Mock private FinancialAccountRepository accountRepository;
 
+    private static final Clock FIXED_OCT_2026_CLOCK = Clock.fixed(
+            LocalDate.of(2026, 10, 10).atStartOfDay(NaturalLanguageDateResolver.IST_ZONE).toInstant(),
+            NaturalLanguageDateResolver.IST_ZONE
+    );
+
     private AssistantOrchestrator orchestrator;
     private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
     private User testUser;
@@ -88,8 +94,8 @@ public class FinancialAiAccuracyAndReliabilityRegressionTest {
         List<FinancialTool<?, ?>> tools = List.of(summaryTool, categoryTool, budgetTool, searchTool);
         ToolRegistry registry = new ToolRegistry(tools);
         ToolDispatcher dispatcher = new ToolDispatcher(registry, currentUser, objectMapper, Validation.buildDefaultValidatorFactory().getValidator());
-        MockModelGateway modelGateway = new MockModelGateway(objectMapper);
-        orchestrator = new AssistantOrchestrator(modelGateway, registry, dispatcher, objectMapper);
+        MockModelGateway modelGateway = new MockModelGateway(objectMapper, FIXED_OCT_2026_CLOCK);
+        orchestrator = new AssistantOrchestrator(modelGateway, registry, dispatcher, objectMapper, null, null, FIXED_OCT_2026_CLOCK);
     }
 
     @Test
