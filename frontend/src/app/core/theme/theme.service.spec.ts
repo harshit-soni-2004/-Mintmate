@@ -5,7 +5,7 @@ describe('ThemeService', () => {
   let service: ThemeService;
 
   beforeEach(() => {
-    localStorage.removeItem('mintmate_theme');
+    localStorage.removeItem('spendsense_theme');
     localStorage.removeItem('spendsense_theme');
     document.documentElement.removeAttribute('data-theme');
     TestBed.configureTestingModule({});
@@ -13,7 +13,7 @@ describe('ThemeService', () => {
   });
 
   afterEach(() => {
-    localStorage.removeItem('mintmate_theme');
+    localStorage.removeItem('spendsense_theme');
     localStorage.removeItem('spendsense_theme');
     document.documentElement.removeAttribute('data-theme');
   });
@@ -28,7 +28,7 @@ describe('ThemeService', () => {
     expect(service.theme()).toBe('dark');
     expect(service.activeTheme()).toBe('dark');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
-    expect(localStorage.getItem('mintmate_theme')).toBe('dark');
+    expect(localStorage.getItem('spendsense_theme')).toBe('dark');
   });
 
   it('should switch to light theme and persist in localStorage', () => {
@@ -36,7 +36,7 @@ describe('ThemeService', () => {
     expect(service.theme()).toBe('light');
     expect(service.activeTheme()).toBe('light');
     expect(document.documentElement.getAttribute('data-theme')).toBe('light');
-    expect(localStorage.getItem('mintmate_theme')).toBe('light');
+    expect(localStorage.getItem('spendsense_theme')).toBe('light');
   });
 
   it('should toggle between light and dark', () => {

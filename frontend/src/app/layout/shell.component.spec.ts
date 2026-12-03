@@ -58,7 +58,7 @@ describe('ShellComponent', () => {
     const compiled = fixture.nativeElement as HTMLElement;
     const mobileHeader = compiled.querySelector('.mobile-header');
     expect(mobileHeader).toBeTruthy();
-    expect(compiled.querySelector('.mobile-brand-name')?.textContent).toContain('Mintmate');
+    expect(compiled.querySelector('.mobile-brand-name')?.textContent).toContain('SpendSense');
     expect(compiled.querySelector('.mobile-profile-btn')).toBeTruthy();
   });
 

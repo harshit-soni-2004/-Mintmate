@@ -2215,7 +2215,7 @@
   {
     "id": "RET-17",
     "category": "FINANCIAL_ACCOUNTS",
-    "question": "What accounts are linked to my Mintmate profile?",
+    "question": "What accounts are linked to my SpendSense profile?",
     "expectedIntent": "GET_FINANCIAL_ACCOUNTS",
     "expectedTools": [
       "get_financial_accounts"

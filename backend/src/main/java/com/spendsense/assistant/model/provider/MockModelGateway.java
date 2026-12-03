@@ -492,7 +492,7 @@ public class MockModelGateway implements ModelGateway {
         if (rawContent != null) {
             rawContent = rawContent.replaceAll("(?i)</?untrusted_merchant_text>", "").trim();
         }
-        return AssistantResponse.text("Here is the verified data from your Mintmate records: " + rawContent);
+        return AssistantResponse.text("Here is the verified data from your SpendSense records: " + rawContent);
     }
 
     private java.math.BigDecimal extractAmount(String text, java.math.BigDecimal defaultAmount) {

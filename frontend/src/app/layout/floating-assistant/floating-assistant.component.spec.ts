@@ -11,7 +11,7 @@ describe('FloatingAssistantComponent', () => {
   let assistantServiceSpy: jasmine.SpyObj<AssistantService>;
 
   beforeEach(async () => {
-    localStorage.removeItem('mintmate_bot_bubble_dismissed');
+    localStorage.removeItem('spendsense_bot_bubble_dismissed');
     localStorage.removeItem('spendsense_bot_bubble_dismissed');
     routerSpy = jasmine.createSpyObj('Router', ['navigateByUrl']);
     assistantServiceSpy = jasmine.createSpyObj('AssistantService', ['chat', 'confirmAction', 'cancelAction']);
@@ -30,7 +30,7 @@ describe('FloatingAssistantComponent', () => {
   });
 
   afterEach(() => {
-    localStorage.removeItem('mintmate_bot_bubble_dismissed');
+    localStorage.removeItem('spendsense_bot_bubble_dismissed');
     localStorage.removeItem('spendsense_bot_bubble_dismissed');
   });
 
@@ -81,7 +81,7 @@ describe('FloatingAssistantComponent', () => {
     fixture.detectChanges();
 
     expect(component.showOnboardingBubble()).toBeFalse();
-    expect(localStorage.getItem('mintmate_bot_bubble_dismissed')).toBe('true');
+    expect(localStorage.getItem('spendsense_bot_bubble_dismissed')).toBe('true');
   }));
 
   it('should send suggestion prompt and show response with thinking then success states', fakeAsync(() => {

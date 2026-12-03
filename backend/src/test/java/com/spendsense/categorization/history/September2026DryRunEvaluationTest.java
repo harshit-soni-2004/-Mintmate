@@ -50,7 +50,7 @@ class September2026DryRunEvaluationTest {
         HistoricalReclassificationReport report = reclassificationService.runDryRun(start, end);
 
         System.out.println("================================================================================");
-        System.out.println("         MINTMATE HISTORICAL RECLASSIFICATION DRY-RUN REPORT                   ");
+        System.out.println("         SPENDSENSE HISTORICAL RECLASSIFICATION DRY-RUN REPORT                   ");
         System.out.println("                 Period: September 2026 Dataset                                 ");
         System.out.println("================================================================================");
         System.out.printf("Total transactions inspected:   %d%n", report.totalInspected());

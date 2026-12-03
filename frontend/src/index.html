@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Mintmate</title>
+  <title>SpendSense</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=2">
@@ -13,7 +13,7 @@
   <script>
     (function() {
       try {
-        var theme = localStorage.getItem('mintmate_theme') || localStorage.getItem('spendsense_theme') || 'system';
+        var theme = localStorage.getItem('spendsense_theme') || localStorage.getItem('spendsense_theme') || 'system';
         var isDark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
       } catch (e) {}

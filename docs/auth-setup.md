@@ -11,7 +11,7 @@ This guide details how to configure and verify Google Sign-In and Email OTP Veri
 2. Create a new project or select your existing SpendSense project.
 3. Configure the **OAuth Consent Screen**:
    - User Type: **External** (or Internal for Google Workspace).
-   - App Name: `SpendSense` (or `Mintmate`).
+   - App Name: `SpendSense` (or `SpendSense`).
    - User Support Email: your developer email.
    - Authorized Domains: `localhost` (for local development).
    - Scopes: `openid`, `email`, `profile`.

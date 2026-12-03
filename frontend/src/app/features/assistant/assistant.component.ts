@@ -52,7 +52,7 @@ export class AssistantComponent implements OnInit {
     {
       id: 'welcome',
       role: 'assistant',
-      content: 'Hello! I am your Mintmate Financial Assistant. I can review your verified spending, category breakdowns, budgets, and linked accounts. How can I help you today?',
+      content: 'Hello! I am your SpendSense Financial Assistant. I can review your verified spending, category breakdowns, budgets, and linked accounts. How can I help you today?',
       timestamp: new Date(),
     },
   ];

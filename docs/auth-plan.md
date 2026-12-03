@@ -2,7 +2,7 @@
 
 ## 1. Overview & Objectives
 
-Workstream B enhances SpendSense / Mintmate authentication by introducing:
+Workstream B enhances SpendSense / SpendSense authentication by introducing:
 1. **Sign in with Google** via Google Identity Services (GIS) on web and server-side ID token verification.
 2. **Email OTP Verification** for user signup and resend verification with cryptographically secure storage and rate limiting.
 

@@ -66,7 +66,7 @@ class TransferReconciliationDryRunTest {
                 reconciliationService.runDryRunForUserEmail(email);
 
         System.out.println("================================================================================");
-        System.out.println("         MINTMATE TRANSFER RECONCILIATION DRY-RUN REPORT                        ");
+        System.out.println("         SPENDSENSE TRANSFER RECONCILIATION DRY-RUN REPORT                        ");
         System.out.println("                 User: " + report.userEmail() + "                               ");
         System.out.println("================================================================================");
         System.out.printf("Total transactions inspected: %d%n", report.totalInspected());

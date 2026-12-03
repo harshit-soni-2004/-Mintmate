@@ -1,4 +1,4 @@
-<aside class="floating-bot-wrapper" [class.chat-open]="isChatOpen()" [class.on-assistant-route]="isAssistantPage()" aria-label="Mintmate AI Assistant shortcut">
+<aside class="floating-bot-wrapper" [class.chat-open]="isChatOpen()" [class.on-assistant-route]="isAssistantPage()" aria-label="SpendSense AI Assistant shortcut">
   <!-- First-time Onboarding Speech Bubble -->
   <div
     class="onboarding-bubble"
@@ -21,14 +21,14 @@
     class="floating-chat-flyout"
     *ngIf="isChatOpen()"
     role="dialog"
-    aria-label="Mintmate AI Financial Assistant">
+    aria-label="SpendSense AI Financial Assistant">
     
     <!-- Flyout Header -->
     <header class="flyout-header">
       <div class="header-branding">
         <div class="assistant-status-dot"></div>
         <div>
-          <h3 class="header-title">Mintmate AI</h3>
+          <h3 class="header-title">SpendSense AI</h3>
           <p class="header-subtitle">Your personal financial AI assistant</p>
         </div>
       </div>
@@ -91,7 +91,7 @@
         <div *ngFor="let msg of messages()" class="chat-row" [ngClass]="msg.role">
           <div class="chat-bubble" [ngClass]="msg.role">
             <div class="bubble-header">
-              <span class="sender-name">{{ msg.role === 'user' ? 'You' : 'Mintmate AI' }}</span>
+              <span class="sender-name">{{ msg.role === 'user' ? 'You' : 'SpendSense AI' }}</span>
               <span class="timestamp">{{ msg.timestamp | date:'shortTime' }}</span>
             </div>
             <div class="bubble-text">{{ cleanText(msg.content) }}</div>
@@ -144,14 +144,14 @@
     </footer>
   </section>
 
-  <!-- Reusable 3D Mintmate AI Mascot -->
+  <!-- Reusable 3D SpendSense AI Mascot -->
   <div class="mascot-dock">
     <app-ai-mascot
       [state]="mascotState()"
       [size]="isSmallScreen() ? 'sm' : 'md'"
       [interactive]="true"
       [showCoin]="true"
-      [tooltipText]="isChatOpen() ? 'Close assistant' : 'Ask Mintmate AI'"
+      [tooltipText]="isChatOpen() ? 'Close assistant' : 'Ask SpendSense AI'"
       (clicked)="handleMascotClick()"
       (stateChange)="handleStateChange($event)"
     />

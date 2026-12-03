@@ -8,12 +8,12 @@
           [state]="loading ? 'THINKING' : 'IDLE'"
           [showCoin]="false"
           [showTooltipOnHover]="false"
-          ariaLabel="Mintmate AI Mascot"
+          ariaLabel="SpendSense AI Mascot"
         />
       </div>
       <div>
-        <h2>Mintmate Assistant</h2>
-        <p class="subtitle">Your personal financial companion &middot; Powered by Mintmate intelligence</p>
+        <h2>SpendSense Assistant</h2>
+        <p class="subtitle">Your personal financial companion &middot; Powered by SpendSense intelligence</p>
       </div>
     </div>
     <div class="header-badge">
@@ -44,7 +44,7 @@
       <div class="message-bubble" [ngClass]="msg.role">
         <!-- Message Author Header -->
         <div class="bubble-meta">
-          <span class="author-name">{{ msg.role === 'user' ? 'You' : 'Mintmate Assistant' }}</span>
+          <span class="author-name">{{ msg.role === 'user' ? 'You' : 'SpendSense Assistant' }}</span>
           <span class="timestamp">{{ msg.timestamp | date:'shortTime' }}</span>
         </div>
 
@@ -109,7 +109,7 @@
 
           <!-- Action Completed State -->
           <div *ngIf="msg.actionStatus === 'EXECUTED'" class="status-indicator executed">
-            &#10003; {{ msg.actionResult || 'Changes applied successfully to your Mintmate records.' }}
+            &#10003; {{ msg.actionResult || 'Changes applied successfully to your SpendSense records.' }}
           </div>
 
           <!-- Action Cancelled State -->
